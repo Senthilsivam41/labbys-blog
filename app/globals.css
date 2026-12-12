@@ -33,7 +33,9 @@
   .site-header { align-items:center; background:rgba(243,239,229,.93); border-bottom:1px solid var(--line); display:flex; height:90px; justify-content:space-between; padding:0 max(24px, calc((100vw - 1400px) / 2)); position:sticky; top:0; z-index:30; backdrop-filter:blur(14px); }
   .brand { align-items:center; display:flex; font-size:.72rem; font-weight:800; letter-spacing:.03em; line-height:1.12; text-transform:uppercase; }
   .brand-logo { aspect-ratio:1024 / 538; display:block; height:auto !important; object-fit:contain; }
-  .brand-logo-header { height:auto !important; max-height:78px; width:148px; }
+  .header-brand { gap:.75rem; color:var(--blue-dark); font:700 2.5rem/1 var(--serif); letter-spacing:-.035em; text-transform:none; white-space:nowrap; }
+  .header-brand img { border-radius:50%; }
+  .header-brand small { display:block; margin-top:.25rem; color:var(--ink); font:600 .75rem/1.2 var(--sans); letter-spacing:.02em; }
   .brand-logo-admin { border:1px solid rgba(255,255,255,.18); height:auto !important; width:100%; }
   .brand-mark { align-items:center; background:var(--blue); border-radius:50%; color:white; display:inline-flex; font-family:var(--serif); font-size:1.4rem; font-style:italic; height:42px; justify-content:center; margin-right:.7rem; width:42px; }
   .brand-mark.large { font-size:3rem; height:90px; margin:0 0 1.5rem; width:90px; }
@@ -356,13 +358,17 @@
     .services article { border-bottom:1px solid var(--line); }
     .admin-shell { grid-template-columns:190px 1fr; }
   }
-  @media (max-width:800px) {
+  @media (max-width:960px) {
     .site-header { height:74px; }
-    .brand-logo-header { max-height:64px; width:122px; }
+    .header-brand { gap:.5rem; font-size:2rem; }
+    .header-brand img { width:48px; height:48px; }
+    .header-brand small { font-size:.6875rem; }
     .menu-button { align-items:center; display:flex; gap:.7rem; }
     .nav-links { align-items:stretch; background:var(--paper); border-bottom:1px solid var(--line); display:none; flex-direction:column; inset:74px 0 auto; padding:1.5rem 24px 2rem; position:fixed; }
     .nav-links.is-open { display:flex; }
     .nav-links > a { padding:.55rem 0; }
+  }
+  @media (max-width:800px) {
     .hero { grid-template-columns:1fr; min-height:auto; padding-top:4rem; }
     .hero-object { margin:4rem auto 0; max-width:430px; width:100%; }
     .manifesto { align-items:start; grid-template-columns:1fr; }

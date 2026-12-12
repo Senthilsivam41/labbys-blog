@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BrandLogo } from "@/components/brand-logo";
+import { basePath } from "@/lib/paths";
 import type { SiteSettings } from "@/lib/types";
 
 const links = [
@@ -22,8 +22,9 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Link href="/" className="brand" aria-label="Labs Built by Sendil, home">
-        <BrandLogo className="brand-logo brand-logo-header" eager />
+      <Link href="/" className="brand header-brand" aria-label="LabbyS — Labs Built by Sendil, home">
+        <img src={`${basePath}/icon.png`} alt="" width={64} height={64} />
+        <span>LabbyS<small>Labs Built by Sendil</small></span>
       </Link>
       <button className="menu-button" type="button" aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>
         <span>{open ? "Close" : "Menu"}</span><span aria-hidden="true">{open ? "×" : "＋"}</span>
